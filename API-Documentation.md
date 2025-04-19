@@ -16,7 +16,7 @@ This page documents the available API endpoints.
 
 ## Items (`/items`)
 
-See [[Adding a New Resource (CRUD)]] for how to implement Create/Update/Delete.
+See [[Guide: Adding a New Resource (CRUD)]] for how to implement Create/Update/Delete.
 
 *   **Endpoint:** `GET /items`
     *   **Description:** Lists items with pagination, filtering, and sorting.
