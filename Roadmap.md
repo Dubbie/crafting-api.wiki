@@ -4,9 +4,9 @@ This page outlines planned features and areas for future development.
 
 ### Core Features 🚧
 
-*   **Items:**
+*   **Items:** ✅ **DONE**
     *   Implement Create, Update, Delete endpoints.
-    *   Add input validation for Create/Update.
+    *   Implement `ListService` for Crafting Methods.
 *   **Crafting Methods:**
     *   Implement full CRUD (Model, Storage, Service, Handler, Routes).
     *   Implement `ListService` for Crafting Methods.
