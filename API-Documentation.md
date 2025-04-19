@@ -18,6 +18,25 @@ This page documents the available API endpoints.
 
 See [[Guide: Adding a New Resource (CRUD)]] for how to implement Create/Update/Delete.
 
+*   **Endpoint:** `POST /items`
+    *   **Description:** Creates a new item.
+    *   **Request Body:** `service.CreateItemRequest` JSON object.
+        ```json
+        {
+          "name": "Copper Plate",
+          "is_raw_material": false,
+          "description": { "String": "A plate made of copper.", "Valid": true },
+          "image_url": null
+        }
+        ```
+    *   **Success Response:**
+        *   Code: `201 Created`
+        *   Body: The newly created `domain.Item` JSON object (including generated `id`, `slug`, `created_at`, `updated_at`).
+    *   **Error Responses:**
+        *   `400 Bad Request`: Invalid request body format or failed validation.
+        *   `409 Conflict`: If an item with the same name or slug already exists.
+        *   `500 Internal Server Error`: Other server-side errors.
+
 *   **Endpoint:** `GET /items`
     *   **Description:** Lists items with pagination, filtering, and sorting.
     *   **Query Parameters:**
@@ -63,6 +82,38 @@ See [[Guide: Adding a New Resource (CRUD)]] for how to implement Create/Update/D
     *   **Error Responses:**
         *   `400 Bad Request`: If `itemID` is not a valid number.
         *   `404 Not Found`: If no item exists with the given `itemID`.
+*   **Endpoint:** `PUT /items/{itemID}`
+    *   **Description:** Updates an existing item. Only fields provided in the request body are updated. `slug` is regenerated if `name` is changed.
+    *   **Path Parameters:**
+        *   `itemID` (uint64): The unique identifier of the item to update.
+    *   **Request Body:** `service.UpdateItemRequest` JSON object. Fields are optional. `sql.NullString` should be used for `description` and `image_url` to allow setting them to `NULL`.
+        ```json
+        {
+          "name": "Improved Copper Plate", // Optional: Update name (regenerates slug)
+          "is_raw_material": null,        // Optional: Use pointer *bool if needed
+          "description": { "String": "An improved plate.", "Valid": true } // Optional
+        }
+        ```
+    *   **Success Response:**
+        *   Code: `200 OK`
+        *   Body: The updated `domain.Item` JSON object.
+    *   **Error Responses:**
+        *   `400 Bad Request`: Invalid request body format or `itemID`.
+        *   `404 Not Found`: If no item exists with the given `itemID`.
+        *   `409 Conflict`: If updating the name/slug conflicts with another existing item.
+        *   `500 Internal Server Error`: Other server-side errors.
+
+*   **Endpoint:** `DELETE /items/{itemID}`
+    *   **Description:** Deletes an item.
+    *   **Path Parameters:**
+        *   `itemID` (uint64): The unique identifier of the item to delete.
+    *   **Success Response:**
+        *   Code: `204 No Content`
+        *   Body: None.
+    *   **Error Responses:**
+        *   `400 Bad Request`: Invalid `itemID`.
+        *   `404 Not Found`: If no item exists with the given `itemID`.
+        *   `500 Internal Server Error`: Other server-side errors (e.g., database constraint issues if not handled).
 
 ## Crafting Methods (`/crafting-methods`)
 
