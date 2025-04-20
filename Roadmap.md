@@ -7,7 +7,7 @@ This page outlines planned features and areas for future development.
 *   **Items:** ✅ **DONE**
     *   Implement Create, Update, Delete endpoints.
     *   Implement `ListService` for Crafting Methods.
-*   **Crafting Methods:**
+*   **Crafting Methods:** ✅ **DONE**
     *   Implement full CRUD (Model, Storage, Service, Handler, Routes).
     *   Implement `ListService` for Crafting Methods.
 *   **Recipes:**
